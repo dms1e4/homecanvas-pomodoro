@@ -28,7 +28,7 @@ The **Widgets written in Dart** switch must be on in the panel's settings.
 
 ### From the catalogue
 
-The widget is proposed for the official catalogue in pull request [vwillcox/HomeCanvas-Widgets#8](https://github.com/vwillcox/HomeCanvas-Widgets/pull/8). Once it is merged, it can be installed from the editor's **Extensions** page.
+The widget is in the official catalogue: the first version was merged in pull request [vwillcox/HomeCanvas-Widgets#8](https://github.com/vwillcox/HomeCanvas-Widgets/pull/8). The 1.1.0 changes are proposed in a follow-up pull request; once merged, install it from the editor's **Extensions** page.
 
 ## Structure
 

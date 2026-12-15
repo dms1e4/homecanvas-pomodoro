@@ -949,7 +949,8 @@ final pomodoroWidgetType = DashboardWidgetType(
   name: 'Pomodoro',
   description:
       'A Pomodoro timer: focus sessions with a short break after each and a '
-      'long break after every round. Tap to start, pause or skip.',
+      'long break after every round, with a sound when a phase ends. Tap to '
+      'start, pause or skip.',
   glyph: '🍅',
   defaultWidth: 3,
   defaultHeight: 2,
