@@ -1,49 +1,67 @@
 # homecanvas-pomodoro
 
-Widget **Pomodoro** in Dart per [HomeCanvas](https://github.com/vwillcox/HomeCanvas): un timer di focus con pause brevi, pausa lunga e comandi a tocco, pensato per il pannello.
+A **Pomodoro** widget in Dart for [HomeCanvas](https://github.com/vwillcox/HomeCanvas): a focus timer with short breaks, a long break and tap controls, made for the panel.
 
-![Anteprima](widgets/pomodoro/screenshot.png)
+![Preview](widgets/pomodoro/screenshot.png)
 
-## Cosa fa
+## What it does
 
-- Sessioni di focus (default 25 minuti), pausa breve (5 minuti) e pausa lunga (15 minuti) ogni 4 sessioni.
-- Durate e numero di sessioni configurabili dalle impostazioni del widget.
-- Avvio automatico della fase successiva oppure attesa del tocco, a scelta.
-- Anello del tempo, fase corrente, un pallino per sessione del giro e tre comandi: ricomincia, avvia/pausa, salta.
-- Si adatta alla dimensione del tile e disegna con il tema del pannello (`w.theme`).
-- Nessuna rete né dati esterni: è un timer locale, `permissions: []`.
+- Focus sessions (25 minutes by default), a short break (5 minutes) and a long break (15 minutes) after every 4 sessions.
+- Session lengths and the number of sessions before a long break can be changed in the widget's settings.
+- The next phase starts automatically, or waits for a tap, as you prefer.
+- A ring of time running down, the current phase, one dot per session in the round and three controls: reset, start or pause, skip.
+- It fits the size of its tile and draws with the panel's theme (`w.theme`).
+- No network and no external data: it is a local timer, `permissions: []`.
 
-Lo stato del timer vive in memoria per tutta la durata dell'app e si recupera al ritorno sulla pagina (o dopo che lo schermo è stato spento); si azzera al riavvio del pannello.
+The timer's state lives in memory for the lifetime of the app and catches up when its page comes back (or after the screen has been off); it starts afresh when the panel is restarted.
 
-## Installazione
+## Installation
 
-### Come Custom widget (singolo file)
+### As a Custom widget (single file)
 
-1. Nell'editor di HomeCanvas apri **Widget personalizzati → ＋ Carica un widget** e carica `widgets/pomodoro/pomodoro.dart`.
-2. Attendi la compilazione e il riavvio del pannello; poi aggiungi **Pomodoro** da **Aggiungi un widget → Ora e giorno**.
+1. In the HomeCanvas editor open **Custom widgets → ＋ Upload a widget** and choose `widgets/pomodoro/pomodoro.dart`.
+2. Wait for the build and the panel restart, then add **Pomodoro** from **Add a widget → Time & day**.
 
-Serve l'interruttore **Widget scritti in Dart** acceso sul pannello.
+The **Widgets written in Dart** switch must be on in the panel's settings.
 
-### Dal catalogo
+### From the catalogue
 
-Il widget è proposto al catalogo ufficiale con la pull request [vwillcox/HomeCanvas-Widgets#8](https://github.com/vwillcox/HomeCanvas-Widgets/pull/8). Dopo il merge si installa dalla pagina **Estensioni** dell'editor.
+The widget is proposed for the official catalogue in pull request [vwillcox/HomeCanvas-Widgets#8](https://github.com/vwillcox/HomeCanvas-Widgets/pull/8). Once it is merged, it can be installed from the editor's **Extensions** page.
 
-## Struttura
+## Structure
 
 ```
 widgets/pomodoro/
-  addon.json               descrizione dell'add-on
-  pomodoro.dart            widget, logica del timer e descriptor
-  screenshot.png           anteprima generata dal preview
-  test/pomodoro_test.dart  test del timer e del widget
+  addon.json               add-on descriptor
+  pomodoro.dart            widget, timer logic and descriptor
+  screenshot.png           preview image generated from the widget preview
+  test/pomodoro_test.dart  timer and widget tests
 ```
 
-## Sviluppo e test
+## Words and translations
 
-Servono un checkout di HomeCanvas (branch `main`) e Flutter stable. Con questo repository accanto a HomeCanvas:
+The widget is written in British English. The words on the tile go through `tr()` under the `widget.pomodoro.*` keys, so translation packs can translate them:
+
+| Key | English |
+| --- | --- |
+| `widget.pomodoro.focus` | Focus |
+| `widget.pomodoro.shortBreak` | Short break |
+| `widget.pomodoro.longBreak` | Long break |
+| `widget.pomodoro.running` | Running |
+| `widget.pomodoro.ready` | Ready |
+| `widget.pomodoro.paused` | Paused |
+| `widget.pomodoro.reset` | Reset |
+| `widget.pomodoro.pause` | Pause |
+| `widget.pomodoro.start` | Start |
+| `widget.pomodoro.skip` | Skip to the next phase |
+| `widget.pomodoro.sessionsDone` | Sessions done: {done} of {rounds} |
+
+## Development and tests
+
+You need a checkout of HomeCanvas (`main` branch) and Flutter stable. With this repository next to HomeCanvas:
 
 ```bash
-# dalla radice di HomeCanvas
+# from the root of HomeCanvas
 HOMECANVAS_ADDONS="$PWD/../homecanvas-pomodoro/widgets" HOMECANVAS_ADDON_TESTS=1 \
   bash scripts/widget-build.sh generate
 flutter pub get
@@ -52,8 +70,8 @@ flutter analyze --no-pub --no-fatal-infos --no-fatal-warnings \
 flutter test --no-pub test/addons/pomodoro/pomodoro_test.dart
 ```
 
-I 22 test coprono la logica del timer (fasi, pause, recupero del tempo trascorso, impostazioni) e il widget (comandi, opzioni, layout).
+The 22 tests cover the timer logic (phases, pauses, catching up on elapsed time, settings) and the widget (controls, options, layout).
 
-## Licenza
+## Licence
 
-MIT — vedi [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE).
