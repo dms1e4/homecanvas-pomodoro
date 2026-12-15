@@ -9,7 +9,9 @@ A **Pomodoro** widget in Dart for [HomeCanvas](https://github.com/vwillcox/HomeC
 - Focus sessions (25 minutes by default), a short break (5 minutes) and a long break (15 minutes) after every 4 sessions.
 - Session lengths and the number of sessions before a long break can be changed in the widget's settings.
 - The next phase starts automatically, or waits for a tap, as you prefer.
-- A ring of time running down, the current phase, one dot per session in the round and three controls: reset, start or pause, skip.
+- A chime when a phase runs out by itself (or no sound, or any sound the app offers, including uploaded MP3s), once per ending and silent while Do Not Disturb is on; any tap on the tile silences it. Skipping a phase makes no sound.
+- A ring of time running down, the current phase, one dot per session in the round and three controls: reset, start or pause, skip. Reset and skip are 48×48 touch targets, with a wider start or pause button between them.
+- On a tall 2×3 tile the round's dots take a line of their own under the phase.
 - It fits the size of its tile and draws with the panel's theme (`w.theme`).
 - No network and no external data: it is a local timer, `permissions: []`.
 
@@ -70,7 +72,7 @@ flutter analyze --no-pub --no-fatal-infos --no-fatal-warnings \
 flutter test --no-pub test/addons/pomodoro/pomodoro_test.dart
 ```
 
-The 22 tests cover the timer logic (phases, pauses, catching up on elapsed time, settings) and the widget (controls, options, layout).
+The 35 tests cover the timer logic (phases, pauses, catching up on elapsed time, settings, finished phases) and the widget (controls, options, layout, sound, handing the tile to another widget id, and touch target sizes).
 
 ## Licence
 
